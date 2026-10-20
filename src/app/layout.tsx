@@ -4,8 +4,17 @@ import { Inter, Calistoga } from "next/font/google";
 import { twMerge } from "tailwind-merge";
 
 export const metadata: Metadata = {
-  title: "Muhammad Arslan Sarwar | Full-Stack Web Developer",
-  description: "Explore the portfolio of Muhammad Arslan Sarwar — a full-stack web developer specializing in modern, scalable web applications built with React, Node.js, and AI integrations.",
+  title: "Muhammad Arslan Sarwar | AI Full-Stack Developer",
+  description: "Portfolio of Muhammad Arslan Sarwar — a full-stack developer building AI-powered products with React.js, Next.js, Node.js, NestJS, FastAPI, LangChain, and RAG.",
+  keywords: ["Muhammad Arslan Sarwar", "Full Stack Developer", "AI Developer", "Next.js", "NestJS", "FastAPI", "LangChain", "RAG", "React", "Node.js", "Lahore"],
+  authors: [{ name: "Muhammad Arslan Sarwar", url: "https://github.com/Arslan6473" }],
+  openGraph: {
+    title: "Muhammad Arslan Sarwar | AI Full-Stack Developer",
+    description: "Building AI-powered products end to end — LLM integrations, RAG pipelines, scalable APIs, and polished frontends.",
+    url: "https://arslan-sarwar-dev.vercel.app",
+    siteName: "Muhammad Arslan Sarwar",
+    type: "website",
+  },
 };
 
 

@@ -9,7 +9,14 @@ import SparkalIcon from "@/assets/icons/sparkle.svg";
 import { motion, useReducedMotion } from "framer-motion";
 import { Fragment } from "react";
 
-const titleWords = ["Building", "Exceptional", "Full", "Stack", "Projects"];
+const titleWords = ["Building", "AI-Powered", "Full-Stack", "Products"];
+
+const stats = [
+  { value: "2.5+", label: "Years experience" },
+  { value: "10+", label: "AI models integrated" },
+  { value: "500+", label: "Orders synced daily" },
+  { value: "100+", label: "Ad channels automated" },
+];
 
 export const HeroSection = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -64,22 +71,22 @@ export const HeroSection = () => {
           <div className="bg-green-500 size-2.5 rounded-full relative">
             <div className="bg-green-500 absolute inset-0 animate-ping-large rounded-full "></div>
           </div>
-          <div className="text-sm font-medium">Available for new projects</div>
+          <div className="text-sm font-medium">Open to remote roles worldwide</div>
         </motion.div>
       </div>
-      <div className="max-w-lg mx-auto">
+      <div className="max-w-xl mx-auto">
         <h1 className="font-serif text-3xl md:text-5xl text-center mt-8 tracking-tight">
           {titleWords.map((word, wordIndex) => (
             <Fragment key={word}>
             <motion.span
               className={`inline-block ${
-                word === "Exceptional"
+                word === "AI-Powered"
                   ? "bg-gradient-to-r from-emerald-300 to-sky-400 text-transparent bg-clip-text"
                   : ""
               }`}
               initial={
                 shouldReduceMotion
-                  ? { opacity: 1 }
+                  ? { opacity: 1, y: 0, filter: "blur(0px)" }
                   : { opacity: 0, y: 24, filter: "blur(8px)" }
               }
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -96,13 +103,13 @@ export const HeroSection = () => {
           ))}
         </h1>
         <motion.p {...fadeUp(0.9)} className="mt-4 text-center md:text-lg text-white/60">
-          I specialize in building high-performance web applications with Next.js, React.js, Node.js, and modern web technologies.
+          Full-stack developer shipping AI products end to end — from LLM integrations, RAG pipelines, and tool-calling agents to scalable APIs and polished frontends with Next.js, NestJS, and FastAPI.
         </motion.p>
       </div>
       <motion.div {...fadeUp(1.1)} className="flex flex-col md:flex-row md:justify-center items-center mt-8 gap-4">
         <button
           onClick={() => scrollToSection("projects")}
-          className="inline-flex items-center cursor-pointer gap-2 border border-white/15 px-6 h-12 rounded-xl
+          className="inline-flex items-center justify-center w-full max-w-xs md:w-auto cursor-pointer gap-2 border border-white/15 px-6 h-12 rounded-xl
     transition-all duration-300 ease-in-out
     hover:bg-white/10
     hover:border-white/30
@@ -112,9 +119,23 @@ export const HeroSection = () => {
           <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" />
         </button>
 
+        <a
+          href="/Muhammad_Arslan_Sarwar.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center w-full max-w-xs md:w-auto gap-2 border border-emerald-300/40 bg-emerald-300/10 text-emerald-200 px-6 h-12 rounded-xl font-semibold
+    transition-all duration-300 ease-in-out
+    hover:bg-emerald-300/20
+    hover:border-emerald-300/70
+    active:scale-95"
+        >
+          <span>📄</span>
+          <span>View Resume</span>
+        </a>
+
         <button
           onClick={() => window.open("https://www.linkedin.com/in/arslan-sarwar64/", "_blank")}
-          className="inline-flex font-semibold cursor-pointer items-center gap-2 border border-white bg-white text-gray-900 px-6 h-12 rounded-xl
+          className="inline-flex font-semibold cursor-pointer items-center justify-center w-full max-w-xs md:w-auto gap-2 border border-white bg-white text-gray-900 px-6 h-12 rounded-xl
     transition-all duration-300 ease-in-out
     hover:bg-white/90
     hover:shadow-lg
@@ -124,6 +145,20 @@ export const HeroSection = () => {
           <span>Let's Connect</span>
         </button>
       </motion.div>
+      <motion.dl {...fadeUp(1.3)} className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto mt-12 md:mt-16">
+        {stats.map((stat) => (
+          <div
+            key={stat.label}
+            className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur px-4 py-5 text-center transition-colors duration-300 hover:border-emerald-300/30"
+          >
+            <dt className="sr-only">{stat.label}</dt>
+            <dd className="font-serif text-3xl md:text-4xl bg-gradient-to-r from-emerald-300 to-sky-400 text-transparent bg-clip-text">
+              {stat.value}
+            </dd>
+            <dd className="mt-1 text-xs md:text-sm text-white/50">{stat.label}</dd>
+          </div>
+        ))}
+      </motion.dl>
     </div>
   </div>;
 };

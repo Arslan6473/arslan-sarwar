@@ -2,6 +2,9 @@ import StartIcon from "@/assets/icons/star.svg";
 import { Fragment } from "react";
 
 const words = [
+  "AI-Powered",
+  "RAG Pipelines",
+  "Tool Calling",
   "Scalable",
   "Maintainable",
   "Accessible",

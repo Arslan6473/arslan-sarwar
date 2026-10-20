@@ -2,6 +2,7 @@ import clasy from "@/assets/images/clasy.png";
 import freshbox from "@/assets/images/freshbox.png";
 import noorboutique from "@/assets/images/noorboutique.png";
 import carfig from "@/assets/images/carfig.png";
+import alvo from "@/assets/images/alvo.png";
 import undiscoveredworld from "@/assets/images/undiscoveredworld.png";
 import CheckBoxIcon from "@/assets/icons/check-circle.svg";
 import ArrowUp from "@/assets/icons/arrow-up-right.svg";
@@ -12,21 +13,100 @@ import { Reveal } from "@/components/Reveal";
 
 const portfolioProjects = [
   {
-    company: "Noor Boutique",
-    year: "2026",
-    title: "Modest Fashion E-Commerce Platform",
+    company: "Clasy",
+    year: "2025",
+    title: "AI Copilot for Educators",
+    problem:
+      "Educators spend hours on research, content creation, and non-teaching tasks instead of engaging students.",
     results: [
       {
         title:
-          "Built a bilingual (English/Arabic) storefront with collections, advanced product filtering, and multi-currency support.",
+          "Integrated 10+ AI models (OpenAI, Gemini, Perplexity, Flux, and more) into a single interface.",
       },
       {
         title:
-          "Implemented cart, checkout, discounts & offers, and a customer loyalty program to drive repeat purchases.",
+          "Added tool calling for image generation, Tavily web search, Wolfram Alpha, vector search, and a code interpreter for multimodal RAG workflows.",
+      },
+      {
+        title:
+          "Built custom AI Personas from files, text, and links for personalized conversations across models.",
       },
     ],
+    stack: ["Next.js", "Node.js", "LangChain", "RAG", "OpenAI", "Gemini"],
+    link: "https://clasy.io",
+    image: clasy,
+  },
+  {
+    company: "Alvo Marketing",
+    year: "2026",
+    title: "AI Marketing Campaign Platform",
+    problem:
+      "Small merchants lack the time and expertise to plan, create, and launch effective ad campaigns.",
+    results: [
+      {
+        title:
+          "Turns any business link into a complete ad campaign — copy, creative, and audience targeting — across 100+ channels in ~3 minutes.",
+      },
+      {
+        title:
+          "LLM content generation with Gemini image creatives, Jina Reader scraping, and async Trigger.dev v4 pipelines.",
+      },
+      {
+        title:
+          "Multilingual (i18n) site with ad launching via the YapIt Ads API and media on DigitalOcean Spaces CDN.",
+      },
+    ],
+    stack: ["Next.js 16", "TypeScript", "Prisma", "PostgreSQL", "Trigger.dev", "Gemini"],
+    link: "https://alvo.marketing",
+    image: alvo,
+  },
+  {
+    company: "Noor Boutique",
+    year: "2026",
+    title: "Bilingual Modest Fashion E-Commerce",
+    problem:
+      "A modest fashion brand needed an online store serving English and Arabic speaking customers across currencies.",
+    results: [
+      {
+        title:
+          "Built a bilingual English/Arabic (RTL) storefront with multi-currency support for scarves, abayas, and dresses.",
+      },
+      {
+        title:
+          "Implemented advanced filtering by collection, color, size, and stock status with category-based search.",
+      },
+      {
+        title:
+          "Developed cart, checkout, discounts & offers, and a customer loyalty program to drive repeat orders.",
+      },
+    ],
+    stack: ["Next.js", "React.js", "Node.js", "Tailwind CSS", "i18n (RTL)"],
     link: "https://noorboutique.vip/shop",
     image: noorboutique,
+  },
+  {
+    company: "FreshBox Pro",
+    year: "2025",
+    title: "On-Demand Laundry Service Platform",
+    problem:
+      "Customers needed a convenient way to book doorstep laundry pickup and track orders in real time.",
+    results: [
+      {
+        title:
+          "Built Stripe subscription plans so users can order based on their selected service plan.",
+      },
+      {
+        title:
+          "Developed order creation and tracking plus a rider panel for pickup and drop-off between facility and customers.",
+      },
+      {
+        title:
+          "Implemented real-time chat between customers and riders to coordinate pickup and delivery.",
+      },
+    ],
+    stack: ["Next.js", "Node.js", "Material UI", "Stripe", "WebSockets", "MongoDB"],
+    link: "https://freshbox-frontend.netlify.app/",
+    image: freshbox,
   },
   {
     company: "Carfig",
@@ -62,40 +142,6 @@ const portfolioProjects = [
     link: "https://www.undiscoveredworld48.com/players",
     image: undiscoveredworld,
   },
-  {
-    company: "Clasy",
-    year: "2025",
-    title: "An AI-driven Tool Designed to Help Educators",
-    results: [
-      {
-        title:
-          "Integrated multimodal capabilities with both image and text-based AI models.",
-      },
-      {
-        title:
-          "Implemented secure cloud storage to allow users to upload and manage files.",
-      },
-    ],
-    link: "https://clasy.io",
-    image: clasy,
-  },
-  {
-    company: "Freshbox Pro",
-    year: "2025",
-    title: "Laundry Service Platform",
-    results: [
-      {
-        title:
-          "Implemented an order management feature that allows users to create and track their laundry service orders.",
-      },
-      {
-        title:
-          "Implemented a real-time chat feature that enables communication between customers and delivery riders.",
-      },
-    ],
-    link: "https://freshbox-frontend.netlify.app/",
-    image: freshbox,
-  },
 ];
 
 export const ProjectsSection = () => {
@@ -112,7 +158,8 @@ export const ProjectsSection = () => {
             Featured Projects
           </h2>
           <p className="text-center text-white/60 mt-4 md:text-lg lg:text-xl max-w-md mx-auto">
-            See how I transformed concepts into engaging digital experiences.{" "}
+            AI copilots, marketing automation, and e-commerce platforms shipped
+            to real users.
           </p>
         </Reveal>
         <div className="flex flex-col mt-10 gap-20 md:mt-20">
@@ -133,6 +180,11 @@ export const ProjectsSection = () => {
                   <h3 className="font-serif text-2xl mt-2 md:mt-5 md:text-4xl">
                     {project.title}
                   </h3>
+                  {project.problem && (
+                    <p className="mt-3 text-sm md:text-base text-white/70 italic">
+                      {project.problem}
+                    </p>
+                  )}
                   <hr className="border-t-2 border-white/5 mt-4 md:mt-5" />
                   <ul className="flex flex-col gap-4 mt-4 md:mt-5">
                     {project.results.map((result) => (
@@ -145,6 +197,18 @@ export const ProjectsSection = () => {
                       </li>
                     ))}
                   </ul>
+                  {project.stack && (
+                  <div className="flex flex-wrap gap-2 mt-6">
+                    {project.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="text-xs md:text-sm font-semibold text-white/70 px-3 py-1 rounded-full outline outline-2 outline-white/10"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  )}
 
                   <a
                     href={

@@ -2,22 +2,59 @@
 
 import Card from "@/components/Card";
 import CheckCircleIcon from "@/assets/icons/check-circle.svg";
+import ArrowUpRightIcon from "@/assets/icons/arrow-up-right.svg";
 import { Reveal } from "@/components/Reveal";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { useRef } from "react";
 
-const workExperience = [
+type ClientProject = {
+  name: string;
+  tagline: string;
+  link?: string;
+  points: string[];
+};
+
+type Job = {
+  role: string;
+  company: string;
+  location: string;
+  period: string;
+  achievements: string[];
+  clientProjects?: ClientProject[];
+  stack: string[];
+};
+
+const workExperience: Job[] = [
   {
     role: "Full Stack Developer",
-    company: "Optimageeks",
+    company: "OptimaGeeks",
     location: "Lahore, Pakistan",
     period: "Mar 2026 — Present",
     achievements: [
-      "Building and maintaining full-stack web applications end to end using React.js, Next.js, Node.js, and Python FastAPI, delivering scalable frontends and reliable backend services.",
-      "Developed browser extensions that integrate with backend APIs to streamline user workflows and automate repetitive tasks.",
-      "Working on AI-powered apps leveraging LangChain and advanced AI integrations to support context-aware conversations, tool calling, and multi-model workflows.",
+      "Build and maintain full-stack web applications end to end with React.js, Next.js, Node.js, and Python FastAPI, delivering scalable frontends and reliable backend services.",
+      "Developed browser extensions integrated with backend APIs to streamline user workflows and automate repetitive tasks.",
+      "Improved application performance by refactoring code and optimizing APIs, resulting in faster load times and a smoother user experience.",
     ],
-    stack: ["React.js", "Next.js", "Node.js", "FastAPI", "LangChain"],
+    clientProjects: [
+      {
+        name: "Cuddle Clones",
+        tagline: "Shopify Order Management · US Client",
+        points: [
+          "Order platform syncing 500+ daily Shopify orders via webhooks, cutting manual processing by ~60%.",
+          "BullMQ job queues, Casbin RBAC admin dashboard, Twilio/SendGrid notifications, and ShipStation fulfilment.",
+        ],
+      },
+      {
+        name: "YapIt Marketing Hub",
+        tagline: "AI Ad Campaign Platform · Alvo Marketing",
+        link: "https://alvo.marketing",
+        points: [
+          "Turns any business link into a full ad campaign across 100+ channels in ~3 minutes.",
+          "LLM copy + Gemini creatives, Jina Reader scraping, and Trigger.dev v4 background pipelines.",
+        ],
+      },
+    ],
+    stack: ["Next.js", "NestJS", "FastAPI", "TypeScript", "PostgreSQL", "BullMQ", "Trigger.dev", "Docker", "AWS"],
   },
   {
     role: "MERN Stack Developer",
@@ -25,11 +62,13 @@ const workExperience = [
     location: "Remote",
     period: "Oct 2024 — Feb 2026",
     achievements: [
-      "Developed MERN stack applications across industries like Education, Hotel Booking, and AI-powered solutions.",
-      "Contributed to a hotel booking platform with features like interactive maps, favorites, and comparison tools.",
-      "Built a player ranking and information platform displaying player stats, ranks, and performance insights across various sports.",
+      "Developed MERN stack applications across Education, Hotel Booking, Sports, and AI-powered solutions for business and personal use cases.",
+      "Built AI features with LangChain and multi-model integrations supporting context-aware conversations, tool calling, and scalable multi-model workflows.",
+      "Contributed to a hotel booking platform with interactive maps, favorites, and side-by-side hotel comparison tools.",
+      "Worked on a sports player ranking platform displaying player stats, ranks, and performance insights across multiple sports.",
+      "Improved app performance by refactoring code and upgrading dependencies, leading to faster load times.",
     ],
-    stack: ["MongoDB", "Express.js", "React.js", "Node.js", "LangChain"],
+    stack: ["React.js", "Next.js", "Node.js", "Express.js", "MongoDB", "LangChain", "OpenAI"],
   },
   {
     role: "MERN Stack Developer",
@@ -37,9 +76,10 @@ const workExperience = [
     location: "Bahawalpur, Pakistan",
     period: "Dec 2023 — May 2024",
     achievements: [
-      "Built full-stack web apps using the MERN stack for e-commerce and healthcare.",
-      "Built responsive user interfaces with React.js, Tailwind CSS, Redux Toolkit, and React Hook Form.",
-      "Developed REST APIs with Node.js and Express.js backed by MongoDB for secure and optimized data storage.",
+      "Built full-stack MERN web applications for e-commerce and healthcare clients.",
+      "Developed responsive UIs with React.js, Tailwind CSS, Redux Toolkit, and React Hook Form.",
+      "Designed REST APIs with Node.js and Express.js and managed MongoDB for secure, optimized data storage.",
+      "Collaborated through Git/GitHub version control workflows.",
     ],
     stack: ["React.js", "Tailwind CSS", "Redux Toolkit", "Express.js", "MongoDB"],
   },
@@ -67,8 +107,8 @@ export const ExperienceSection = () => {
             Work Experience
           </h2>
           <p className="text-center text-white/60 mt-4 md:text-lg lg:text-xl max-w-md mx-auto">
-            Over 2 years of building production-grade applications for companies
-            across the globe.
+            2.5+ years shipping production-grade software for e-commerce,
+            education, hospitality, healthcare, and marketing clients.
           </p>
         </Reveal>
         <div ref={timelineRef} className="relative mt-10 md:mt-20 max-w-4xl mx-auto">
@@ -127,6 +167,43 @@ export const ExperienceSection = () => {
                         </li>
                       ))}
                     </ul>
+                    {job.clientProjects && (
+                      <div className="grid gap-4 mt-6 md:grid-cols-2">
+                        {job.clientProjects.map((project) => (
+                          <div
+                            key={project.name}
+                            className="rounded-2xl bg-white/[0.03] p-5 outline outline-2 -outline-offset-2 outline-white/10 transition-colors duration-300 hover:outline-emerald-300/30"
+                          >
+                            <div className="flex items-start justify-between gap-3">
+                              <div>
+                                <h4 className="font-semibold text-white">{project.name}</h4>
+                                <p className="text-xs uppercase tracking-wider font-bold mt-1 bg-gradient-to-r from-emerald-300 to-sky-400 text-transparent bg-clip-text">
+                                  {project.tagline}
+                                </p>
+                              </div>
+                              {project.link && (
+                                <a
+                                  href={project.link}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  aria-label={`Visit ${project.name}`}
+                                  className="flex-shrink-0 inline-flex items-center justify-center size-8 rounded-full bg-white/10 text-white transition-colors duration-300 hover:bg-white hover:text-gray-900"
+                                >
+                                  <ArrowUpRightIcon className="size-4" />
+                                </a>
+                              )}
+                            </div>
+                            <ul className="flex flex-col gap-2 mt-3">
+                              {project.points.map((point) => (
+                                <li key={point} className="text-sm text-white/50 leading-relaxed">
+                                  {point}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                     <div className="flex flex-wrap gap-3 mt-6">
                       {job.stack.map((tech) => (
                         <span

@@ -7,6 +7,7 @@ import { HeroSection } from "@/sections/Hero";
 import {ProjectsSection} from "@/sections/Projects"
 import { TapeSection } from "@/sections/Tape";
 import { ScrollProgress } from "@/components/ScrollProgress";
+import { SkillsSection } from "@/sections/Skills";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       <ProjectsSection/>
       <TapeSection/>
       <ExperienceSection/>
+      <SkillsSection/>
       <AboutSection/>
       <ContactSection/>
       <Footer/>
