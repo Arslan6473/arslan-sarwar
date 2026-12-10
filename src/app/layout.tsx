@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Inter, Calistoga } from "next/font/google";
+import { Inter, Calistoga, JetBrains_Mono, Noto_Nastaliq_Urdu } from "next/font/google";
 import { twMerge } from "tailwind-merge";
+import { Providers } from "@/components/Providers";
+import { CustomCursor } from "@/components/CustomCursor";
 
 export const metadata: Metadata = {
   title: "Muhammad Arslan Sarwar | AI Full-Stack Developer",
@@ -17,18 +19,26 @@ export const metadata: Metadata = {
   },
 };
 
-
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const calistoga = Calistoga({ subsets: ["latin"], variable: "--font-serif", weight: "400" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const urdu = Noto_Nastaliq_Urdu({ subsets: ["arabic"], variable: "--font-urdu", weight: ["400", "700"] });
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+// Runs before paint so there is no flash of the wrong theme / direction.
+const bootScript = `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.classList.add(t);var l=localStorage.getItem('locale');if(l==='ur'){document.documentElement.lang='ur';document.documentElement.dir='rtl'}}catch(e){document.documentElement.classList.add('dark')}})();`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={twMerge(inter.variable, calistoga.variable, "bg-gray-900 font-sans text-white antialiased")}>{children}</body>
+    <html lang="en" dir="ltr" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+      </head>
+      <body className={twMerge(inter.variable, calistoga.variable, mono.variable, urdu.variable, "font-sans antialiased")}>
+        <Providers>
+          <CustomCursor />
+          {children}
+        </Providers>
+      </body>
     </html>
   );
 }

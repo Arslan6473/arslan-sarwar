@@ -39,6 +39,9 @@ import smileMemoji from "@/assets/images/memoji-smile.png";
 import { Fragment, useRef } from "react";
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/Reveal";
+import { useI18n } from "@/components/Providers";
+import { SectionHeading } from "@/components/SectionHeading";
+import { DancingPanda, Equalizer, SpotifyPlayer } from "@/components/MusicDock";
 
 const toolBoxRow1 = [
   { title: "JavaScript", iconType: IoLogoJavascript },
@@ -137,29 +140,18 @@ const hobbies = [
 
 export const AboutSection = () => {
   const ref = useRef(null);
+  const { t } = useI18n();
   return (
     <div id="about" className="py-20 lg:py-28">
       <div className="container">
-        <Reveal>
-          <div className="flex justify-center items-center ">
-            <p className="uppercase font-bold tracking-widest bg-gradient-to-r from-emerald-300 to-sky-400 text-transparent bg-clip-text ">
-              About Me
-            </p>
-          </div>
-          <h2 className="font-serif text-3xl text-center mt-6 md:text-5xl">
-            A Glimpse Into My World
-          </h2>
-          <p className="text-center text-white/60 mt-4 md:text-lg lg:text-xl max-w-md mx-auto">
-            Learn more about who I am, what I do, and what inspires me.{" "}
-          </p>
-        </Reveal>
+        <SectionHeading eyebrow={t.about.eyebrow} title={t.about.title} subtitle={t.about.subtitle} />
         <div className="mt-20 flex flex-col gap-8">
           <Reveal className="grid grid-cols-1 gap-8 md:grid-cols-5 lg:grid-cols-3 ">
             <Card className="h-[350px] md:col-span-2 lg:col-span-1 group transition-all duration-300 hover:-translate-y-1 hover:after:outline-emerald-300/40">
               <div className="flex flex-col p-6 md:py-8 md:px-10">
                 <div className="inline-flex items-center gap-2">
                   <Starticon className="size-9 text-emerald-300" />
-                  <h3 className="font-serif text-3xl">My Watches</h3>
+                  <h3 className="font-serif text-3xl">{t.about.watches}</h3>
                 </div>
                 <p className="text-sm lg:text-base lg:max-w-xs text-white/60 mt-2">
                   Game of Thrones
@@ -178,15 +170,14 @@ export const AboutSection = () => {
               <div className="flex flex-col p-6 md:py-8 md:px-10">
                 <div className="inline-flex items-center gap-2">
                   <Starticon className="size-9 text-emerald-300" />
-                  <h3 className="font-serif text-3xl">My Toolbox</h3>
+                  <h3 className="font-serif text-3xl">{t.about.toolbox}</h3>
                 </div>
                 <p className="text-sm lg:text-base lg:max-w-xs text-white/60 mt-2">
-                  Explore the technologies and tools I use to craft digital
-                  experiences.
+                  {t.about.toolboxText}
                 </p>
               </div>
               <div className="">
-                <div className="flex [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+                <div dir="ltr" className="flex [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
                   <div className="flex flex-none py-0.5 gap-6 animate-move-left [animation-duration:45s] group-hover:[animation-play-state:paused]">
                     {[...new Array(2)].fill(0).map((_, idx) => (
                       <Fragment key={idx}>
@@ -205,7 +196,7 @@ export const AboutSection = () => {
                 </div>
               </div>
               <div className="mt-6">
-                <div className="flex [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+                <div dir="ltr" className="flex [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
                   <div className="flex flex-none py-0.5 gap-6 pr-6 -translate-x-1/2 animate-move-right [animation-duration:50s] group-hover:[animation-play-state:paused]">
                     {[...new Array(2)].fill(0).map((_, idx) => (
                       <Fragment key={idx}>
@@ -230,15 +221,15 @@ export const AboutSection = () => {
               <div className="flex flex-col p-6 md:py-8 md:px-10">
                 <div className="inline-flex items-center gap-2">
                   <Starticon className="size-9 text-emerald-300" />
-                  <h3 className="font-serif text-3xl">Beyond the Code</h3>
+                  <h3 className="font-serif text-3xl">{t.about.beyond}</h3>
                 </div>
                 <p className="text-sm lg:text-base lg:max-w-xs text-white/60 mt-2">
-                  Explore my interests and hobbies beyond the digital realm.
+                  {t.about.beyondText}
                 </p>
               </div>
 
-              <div className="relative flex-1" ref={ref}>
-                {hobbies.map((hobby) => (
+              <div dir="ltr" className="relative flex-1" ref={ref}>
+                {hobbies.map((hobby, hi) => (
                   <motion.div
                     key={hobby.title}
                     style={{
@@ -252,8 +243,8 @@ export const AboutSection = () => {
                     whileDrag={{ scale: 1.12 }}
                     whileTap={{ scale: 0.98 }}
                   >
-                    <span className="font-medium text-gray-950 ">
-                      {hobby.title}
+                    <span className="font-medium text-onaccent">
+                      {t.about.hobbies[hi]}
                     </span>
                     <span>{hobby.emoji}</span>
                   </motion.div>
@@ -273,12 +264,12 @@ export const AboutSection = () => {
                 src={mapImage}
                 alt="Map showing my location in Pakistan"
               />
-              <div className="absolute top-4 right-4 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-950/70 backdrop-blur text-xs font-semibold text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                <span>Open in Google Maps</span>
+              <div className="absolute top-4 right-4 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink/70 backdrop-blur text-xs font-semibold text-[#fff] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                <span>{t.about.maps}</span>
                 <ArrowUpRightIcon className="size-3" />
               </div>
 
-              <div className="absolute top-[49%] left-[44%] -translate-x-1/2 -translate-y-1/2 size-14 rounded-full  after:content-[''] after:absolute after:inset-0 after:outline after:outline-2 after:-outline-offset-2 after:rounded-full after:outline-gray-950/30">
+              <div className="absolute top-[49%] left-[44%] -translate-x-1/2 -translate-y-1/2 size-14 rounded-full  after:content-[''] after:absolute after:inset-0 after:outline after:outline-2 after:-outline-offset-2 after:rounded-full after:outline-ink/30">
                 <div className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-300 to-sky-400 -z-20 animate-ping [animation-duration:2s]"></div>
                 <div className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-300 to-sky-400 -z-10"></div>
                 <Image
@@ -289,6 +280,43 @@ export const AboutSection = () => {
               </div>
             </Card>
             </a>
+          </Reveal>
+          <Reveal>
+            <Card className="p-6 md:p-10 group">
+              <div className="grid gap-8 md:grid-cols-[auto_1fr] items-center">
+                <div className="relative mx-auto size-52 md:size-60">
+                  <div className="absolute -top-14 start-2 z-10">
+                    <DancingPanda variant={2} size={44} />
+                  </div>
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-300/40 to-sky-400/40 blur-2xl opacity-60 group-hover:opacity-100 transition-opacity" />
+                  <div
+                    className="relative size-full rounded-full animate-spin-slow [animation-duration:5s] motion-reduce:animate-none shadow-2xl"
+                    style={{
+                      background:
+                        "repeating-radial-gradient(circle at center, #111 0 2px, #1c1c1c 2px 4px), conic-gradient(from 0deg, #111, #333, #111, #333, #111)",
+                      backgroundBlendMode: "overlay",
+                    }}
+                  >
+                    <div className="absolute inset-0 rounded-full bg-[conic-gradient(from_30deg,transparent_0deg,rgb(255_255_255/0.12)_40deg,transparent_80deg,transparent_180deg,rgb(255_255_255/0.08)_220deg,transparent_260deg)]" />
+                    <div className="absolute inset-[34%] rounded-full bg-gradient-to-br from-emerald-300 to-sky-400 grid place-items-center">
+                      <div className="size-3 rounded-full bg-gray-900" />
+                    </div>
+                  </div>
+                  <div className="absolute -end-3 -top-2 h-28 w-2 origin-top rotate-[24deg] rounded-full bg-gradient-to-b from-white/80 to-white/40 shadow">
+                    <div className="absolute -bottom-1 -start-1 size-4 rounded-sm bg-white/80" />
+                  </div>
+                </div>
+                <div>
+                  <div className="inline-flex items-center gap-3">
+                    <Starticon className="size-9 text-emerald-300" />
+                    <h3 className="font-serif text-3xl">{t.about.music}</h3>
+                    <Equalizer bars={5} className="text-emerald-300" />
+                  </div>
+                  <p className="text-sm lg:text-base text-white/60 mt-2 max-w-md">{t.about.musicText}</p>
+                  <SpotifyPlayer height={232} className="mt-6" />
+                </div>
+              </div>
+            </Card>
           </Reveal>
         </div>
       </div>

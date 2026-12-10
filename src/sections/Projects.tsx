@@ -1,3 +1,5 @@
+"use client";
+
 import clasy from "@/assets/images/clasy.png";
 import freshbox from "@/assets/images/freshbox.png";
 import noorboutique from "@/assets/images/noorboutique.png";
@@ -6,243 +8,124 @@ import alvo from "@/assets/images/alvo.png";
 import undiscoveredworld from "@/assets/images/undiscoveredworld.png";
 import CheckBoxIcon from "@/assets/icons/check-circle.svg";
 import ArrowUp from "@/assets/icons/arrow-up-right.svg";
-
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 import Card from "@/components/Card";
 import { Reveal } from "@/components/Reveal";
+import { useI18n } from "@/components/Providers";
+import { SectionHeading } from "@/components/SectionHeading";
+import { Critter } from "@/components/Critter";
+import { Magnetic } from "@/components/Magnetic";
+import { Fragment, useState } from "react";
 
-const portfolioProjects = [
-  {
-    company: "Clasy",
-    year: "2025",
-    title: "AI Copilot for Educators",
-    problem:
-      "Educators spend hours on research, content creation, and non-teaching tasks instead of engaging students.",
-    results: [
-      {
-        title:
-          "Integrated 10+ AI models (OpenAI, Gemini, Perplexity, Flux, and more) into a single interface.",
-      },
-      {
-        title:
-          "Added tool calling for image generation, Tavily web search, Wolfram Alpha, vector search, and a code interpreter for multimodal RAG workflows.",
-      },
-      {
-        title:
-          "Built custom AI Personas from files, text, and links for personalized conversations across models.",
-      },
-    ],
-    stack: ["Next.js", "Node.js", "LangChain", "RAG", "OpenAI", "Gemini"],
-    link: "https://clasy.io",
-    image: clasy,
-  },
-  {
-    company: "Alvo Marketing",
-    year: "2026",
-    title: "AI Marketing Campaign Platform",
-    problem:
-      "Small merchants lack the time and expertise to plan, create, and launch effective ad campaigns.",
-    results: [
-      {
-        title:
-          "Turns any business link into a complete ad campaign — copy, creative, and audience targeting — across 100+ channels in ~3 minutes.",
-      },
-      {
-        title:
-          "LLM content generation with Gemini image creatives, Jina Reader scraping, and async Trigger.dev v4 pipelines.",
-      },
-      {
-        title:
-          "Multilingual (i18n) site with ad launching via the YapIt Ads API and media on DigitalOcean Spaces CDN.",
-      },
-    ],
-    stack: ["Next.js 16", "TypeScript", "Prisma", "PostgreSQL", "Trigger.dev", "Gemini"],
-    link: "https://alvo.marketing",
-    image: alvo,
-  },
-  {
-    company: "Noor Boutique",
-    year: "2026",
-    title: "Bilingual Modest Fashion E-Commerce",
-    problem:
-      "A modest fashion brand needed an online store serving English and Arabic speaking customers across currencies.",
-    results: [
-      {
-        title:
-          "Built a bilingual English/Arabic (RTL) storefront with multi-currency support for scarves, abayas, and dresses.",
-      },
-      {
-        title:
-          "Implemented advanced filtering by collection, color, size, and stock status with category-based search.",
-      },
-      {
-        title:
-          "Developed cart, checkout, discounts & offers, and a customer loyalty program to drive repeat orders.",
-      },
-    ],
-    stack: ["Next.js", "React.js", "Node.js", "Tailwind CSS", "i18n (RTL)"],
-    link: "https://noorboutique.vip/shop",
-    image: noorboutique,
-  },
-  {
-    company: "FreshBox Pro",
-    year: "2025",
-    title: "On-Demand Laundry Service Platform",
-    problem:
-      "Customers needed a convenient way to book doorstep laundry pickup and track orders in real time.",
-    results: [
-      {
-        title:
-          "Built Stripe subscription plans so users can order based on their selected service plan.",
-      },
-      {
-        title:
-          "Developed order creation and tracking plus a rider panel for pickup and drop-off between facility and customers.",
-      },
-      {
-        title:
-          "Implemented real-time chat between customers and riders to coordinate pickup and delivery.",
-      },
-    ],
-    stack: ["Next.js", "Node.js", "Material UI", "Stripe", "WebSockets", "MongoDB"],
-    link: "https://freshbox-frontend.netlify.app/",
-    image: freshbox,
-  },
-  {
-    company: "Carfig",
-    year: "2026",
-    title: "Nationwide Car Marketplace",
-    results: [
-      {
-        title:
-          "Built advanced vehicle search across 6M+ live listings, filterable by make, model, trim, and year.",
-      },
-      {
-        title:
-          "Integrated an interactive dealership locator map covering 80K+ dealerships across all 50 US states.",
-      },
-    ],
-    link: "https://carfig.com",
-    image: carfig,
-  },
-  {
-    company: "Undiscovered World 48",
-    year: "2025",
-    title: "Basketball Recruiting Showcase Platform",
-    results: [
-      {
-        title:
-          "Built a searchable player roster with position and country filters, plus full profiles featuring bio, stats, and game film.",
-      },
-      {
-        title:
-          "Implemented event registration and waitlist flows connecting international prospects with US college coaches.",
-      },
-    ],
-    link: "https://www.undiscoveredworld48.com/players",
-    image: undiscoveredworld,
-  },
+type ProjectKey = "clasy" | "alvo" | "noor" | "freshbox" | "carfig" | "uw48";
+type Category = "ai" | "commerce" | "platforms";
+
+const projects: { key: ProjectKey; company: string; year: string; link: string; image: StaticImageData; stack?: string[]; category: Category }[] = [
+  { key: "clasy", company: "Clasy", year: "2025", link: "https://clasy.io", image: clasy, category: "ai", stack: ["Next.js", "Node.js", "LangChain", "RAG", "OpenAI", "Gemini"] },
+  { key: "alvo", company: "Alvo Marketing", year: "2026", link: "https://alvo.marketing", image: alvo, category: "ai", stack: ["Next.js 16", "TypeScript", "Prisma", "PostgreSQL", "Trigger.dev", "Gemini"] },
+  { key: "noor", company: "Noor Boutique", year: "2026", link: "https://noorboutique.vip/shop", image: noorboutique, category: "commerce", stack: ["Next.js", "React.js", "Node.js", "Tailwind CSS", "i18n (RTL)"] },
+  { key: "freshbox", company: "FreshBox Pro", year: "2025", link: "https://freshbox-frontend.netlify.app/", image: freshbox, category: "commerce", stack: ["Next.js", "Node.js", "Material UI", "Stripe", "WebSockets", "MongoDB"] },
+  { key: "carfig", company: "Carfig", year: "2026", link: "https://carfig.com", image: carfig, category: "platforms" },
+  { key: "uw48", company: "Undiscovered World 48", year: "2025", link: "https://www.undiscoveredworld48.com/players", image: undiscoveredworld, category: "platforms" },
 ];
 
-export const ProjectsSection = () => {
+const PANDA = 100;
+/** Paw height (held overhead) inside the panda's 64×84 viewBox, as a fraction of its width. */
+const PAW = 0.15;
+const PANDA_H = (PANDA * 84) / 64;
+
+const ProjectCard = ({ project, index }: { project: (typeof projects)[number]; index: number }) => {
+  const { t } = useI18n();
+  const copy = t.projects.items[project.key];
+  const [hover, setHover] = useState(false);
   return (
-    <section id="projects" className="pb-16 lg:py-24">
-      <div className="container">
-        <Reveal>
-          <div className="flex justify-center items-center">
-            <p className="uppercase font-bold tracking-widest bg-gradient-to-r from-emerald-300 to-sky-400 text-transparent bg-clip-text ">
-              Real-world Results
-            </p>
-          </div>
-          <h2 className="font-serif text-3xl text-center mt-6 md:text-5xl">
-            Featured Projects
-          </h2>
-          <p className="text-center text-white/60 mt-4 md:text-lg lg:text-xl max-w-md mx-auto">
-            AI copilots, marketing automation, and e-commerce platforms shipped
-            to real users.
-          </p>
-        </Reveal>
-        <div className="flex flex-col mt-10 gap-20 md:mt-20">
-          {portfolioProjects?.map((project, projectIndex) => (
-            <Card
-              key={project.company}
-              className="px-8 md:pt-12 pb-0 md:px-10 lg:pt-16 lg:px-20 pt-8 sticky"
-              style={{ top: `calc(64px + ${projectIndex * 40}px)` }}
+    <div
+      className="relative flex-none w-[86vw] sm:w-[620px] lg:w-[820px]"
+      style={{ paddingBottom: PANDA_H - PANDA * PAW, ["--o" as string]: `-${((index * 0.29) % 0.8).toFixed(2)}s` }}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+    >
+      {/* two big pandas facing each other: left one walks forwards (row moves right), right one backwards */}
+      <div className="panda-shadow absolute bottom-0 left-[34px] w-20 h-3 rounded-full bg-black blur-[3px]" />
+      <div className="panda-shadow absolute bottom-0 right-[34px] w-20 h-3 rounded-full bg-black blur-[3px]" />
+      <div className="panda-walk absolute bottom-1 left-6 pointer-events-none">
+        <Critter variant={index} size={PANDA} carry walking facing={1} active={hover} />
+      </div>
+      <div className="panda-walk absolute bottom-1 right-6 pointer-events-none">
+        <Critter variant={index + 3} size={PANDA} carry walking facing={-1} backward active={hover} />
+      </div>
+      <div className="carry-bob relative z-10">
+        {/* every card is exactly the same size */}
+        <Card className="relative z-10 h-[390px] lg:h-[430px] p-6 lg:p-9">
+          <div className="grid h-full gap-6 sm:grid-cols-[1fr_230px] lg:grid-cols-[1fr_310px]">
+            <div className="flex flex-col min-h-0 [&>*]:flex-none">
+              <div className="eyebrow inline-flex gap-2 text-xs lg:text-sm">
+                <span>{project.company}</span>
+                <span>&bull;</span>
+                <span className="font-mono">{project.year}</span>
+              </div>
+              <h3 className="font-serif text-2xl lg:text-[2rem] mt-2 leading-tight line-clamp-2">{copy.title}</h3>
+              {copy.problem && <p className="mt-3 text-sm lg:text-base text-white/60 italic line-clamp-2">{copy.problem}</p>}
+              <ul className="flex flex-col gap-2 mt-3">
+                {copy.results.slice(0, 2).map((result) => (
+                  <li key={result} className="flex gap-2 text-sm text-white/60">
+                    <CheckBoxIcon className="size-5 flex-shrink-0 text-emerald-300" />
+                    <span className="line-clamp-2">{result}</span>
+                  </li>
+                ))}
+              </ul>
+              <Magnetic className="inline-block w-full sm:w-auto mt-auto pt-4" strength={0.2}>
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group bg-white text-gray-900 h-11 w-full sm:w-auto sm:px-5 rounded-xl font-semibold inline-flex items-center justify-center gap-2 transition-all duration-300 hover:bg-white/90 hover:shadow-md active:scale-95"
+                >
+                  <span>{t.projects.visit}</span>
+                  <ArrowUp className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100" />
+                </a>
+              </Magnetic>
+            </div>
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="Visit"
+              className="hidden sm:block relative min-h-0 overflow-hidden rounded-xl outline outline-1 outline-white/10"
             >
-              <Reveal className="lg:grid lg:grid-cols-2 lg:gap-16">
-                <div className="lg:pb-16">
-                  <div className="bg-gradient-to-r from-emerald-300 to-sky-400 text-transparent bg-clip-text  inline-flex gap-2 tracking-widest uppercase text-sm font-bold">
-                    <span className="">{project.company}</span>
-                    <span className="">&bull;</span>
-                    <span>{project.year}</span>
-                  </div>
+              <Image
+                src={project.image}
+                alt={copy.title}
+                fill
+                sizes="260px"
+                className="object-cover object-left-top transition-transform duration-700 ease-out group-hover/card:scale-[1.05]"
+              />
+            </a>
+          </div>
+        </Card>
+      </div>
+    </div>
+  );
+};
 
-                  <h3 className="font-serif text-2xl mt-2 md:mt-5 md:text-4xl">
-                    {project.title}
-                  </h3>
-                  {project.problem && (
-                    <p className="mt-3 text-sm md:text-base text-white/70 italic">
-                      {project.problem}
-                    </p>
-                  )}
-                  <hr className="border-t-2 border-white/5 mt-4 md:mt-5" />
-                  <ul className="flex flex-col gap-4 mt-4 md:mt-5">
-                    {project.results.map((result) => (
-                      <li
-                        key={result.title}
-                        className="flex gap-2 text-sm md:text-base text-white/50"
-                      >
-                        <CheckBoxIcon className="size-5 md:size-6 flex-shrink-0" />
-                        <span>{result.title}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  {project.stack && (
-                  <div className="flex flex-wrap gap-2 mt-6">
-                    {project.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-xs md:text-sm font-semibold text-white/70 px-3 py-1 rounded-full outline outline-2 outline-white/10"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  )}
+export const ProjectsSection = () => {
+  const { t } = useI18n();
+  return (
+    <section id="projects" className="pt-8 pb-16 lg:py-24">
+      <div className="container">
+        <SectionHeading eyebrow={t.projects.eyebrow} title={t.projects.title} subtitle={t.projects.subtitle} />
+      </div>
 
-                  <a
-                    href={
-                      project.link.startsWith("http")
-                        ? project.link
-                        : `https://${project.link}`
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <button
-                      className="bg-white text-gray-950 h-12 w-full md:w-auto md:px-6 rounded-xl font-semibold inline-flex items-center justify-center gap-2 mt-8
-    transition-all duration-300 ease-in-out
-    hover:bg-white/90 
-    hover:shadow-md 
-    active:scale-95
-    group"
-                    >
-                      <span className="transition-transform group-hover:translate-x-0.5">
-                        Visit Live Site
-                      </span>
-                      <ArrowUp className="size-4 transition-transform group-hover:translate-x-0.5" />
-                    </button>
-                  </a>
-                </div>
-                <div className="lg:relative">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    className="mt-8 lg:mt-0 -mb-4 md:-mb-0 lg:absolute lg:h-full lg:w-auto lg:max-w-none rounded-md transition-transform duration-500 ease-out hover:scale-[1.03]"
-                  />
-                </div>
-              </Reveal>
-            </Card>
+      {/* auto-moving procession, left → right; hover to pause */}
+      <div dir="ltr" className="walk-row relative mt-12 md:mt-16 overflow-x-clip [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 dot-grid opacity-40 [mask-image:linear-gradient(to_bottom,transparent,black)]" />
+        <div className="flex flex-none w-max gap-12 lg:gap-20 pr-12 lg:pr-20 pt-4 animate-move-right hover:[animation-play-state:paused]" style={{ animationDuration: `${projects.length * 9}s` }}>
+          {[0, 1].map((dup) => (
+            <Fragment key={dup}>
+              {projects.map((p, i) => (
+                <ProjectCard key={`${dup}-${p.key}`} project={p} index={i} />
+              ))}
+            </Fragment>
           ))}
         </div>
       </div>

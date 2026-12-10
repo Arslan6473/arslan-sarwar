@@ -3,120 +3,129 @@
 import Card from "@/components/Card";
 import Starticon from "@/assets/icons/star.svg";
 import { Reveal } from "@/components/Reveal";
-import { motion, useReducedMotion } from "framer-motion";
+import { useI18n } from "@/components/Providers";
+import { SectionHeading } from "@/components/SectionHeading";
+import { CritterMarquee, MarqueeItem } from "@/components/CritterMarquee";
+import { IconType } from "react-icons";
+import { FaAws, FaDocker, FaNodeJs, FaPython, FaReact, FaStripe, FaVuejs } from "react-icons/fa";
+import { RiFirebaseFill, RiSupabaseFill, RiTailwindCssFill } from "react-icons/ri";
+import {
+  SiExpress, SiFastapi, SiFlask, SiFramer, SiGooglecloud, SiGooglegemini, SiLangchain, SiMongodb, SiMysql, SiNestjs,
+  SiNextdotjs, SiOpenai, SiPerplexity, SiPostgresql, SiPrisma, SiReactquery, SiRedux, SiShadcnui, SiTypescript, SiVercel,
+  SiClaude, SiShopify, SiGithubactions,
+} from "react-icons/si";
+import { TbBrandReactNative, TbVectorTriangle, TbTool, TbDatabaseSearch, TbPrompt, TbStack2, TbPuzzle } from "react-icons/tb";
 
-const skillGroups = [
-  {
-    title: "AI & LLMs",
-    emoji: "🧠",
-    skills: ["LangChain", "Agno", "RAG", "Tool Calling", "OpenAI API", "Gemini", "Perplexity", "Flux", "Vector Databases", "Prompt Engineering"],
-  },
-  {
-    title: "Frontend",
-    emoji: "🎨",
-    skills: ["React.js", "Next.js", "React Native", "Vue.js", "Redux Toolkit", "TanStack Query", "Tailwind CSS", "Material UI", "shadcn/ui", "Framer Motion"],
-  },
-  {
-    title: "Backend",
-    emoji: "⚙️",
-    skills: ["Node.js", "NestJS", "Express.js", "FastAPI", "Flask", "REST APIs", "BullMQ", "Trigger.dev", "Browser Extensions"],
-  },
-  {
-    title: "Databases",
-    emoji: "🗄️",
-    skills: ["PostgreSQL", "MongoDB", "MySQL", "Prisma", "TypeORM", "Mongoose"],
-  },
-  {
-    title: "Cloud & DevOps",
-    emoji: "☁️",
-    skills: ["AWS", "Google Cloud", "Firebase", "Supabase", "DigitalOcean Spaces", "Docker", "Vercel", "GitHub Actions"],
-  },
-  {
-    title: "Integrations & Security",
-    emoji: "🔌",
-    skills: ["Shopify Webhooks", "Stripe", "Twilio", "SendGrid", "ShipStation", "Tavily", "Wolfram Alpha", "JWT", "RBAC", "Casbin", "OAuth"],
-  },
-];
+type Skill = { name: string; icon: IconType };
+const slug = { ai: "ai/llm", frontend: "web/ui", backend: "api/server", cloud: "cloud/data" } as const;
+
+const groups: Record<"ai" | "frontend" | "backend" | "cloud", Skill[]> = {
+  ai: [
+    { name: "LangChain", icon: SiLangchain },
+    { name: "RAG Pipelines", icon: TbDatabaseSearch },
+    { name: "Tool Calling", icon: TbTool },
+    { name: "OpenAI API", icon: SiOpenai },
+    { name: "Gemini", icon: SiGooglegemini },
+    { name: "Claude", icon: SiClaude },
+    { name: "Perplexity", icon: SiPerplexity },
+    { name: "Vector DBs", icon: TbVectorTriangle },
+    { name: "Prompt Engineering", icon: TbPrompt },
+    { name: "Agno Agents", icon: TbStack2 },
+  ],
+  frontend: [
+    { name: "React.js", icon: FaReact },
+    { name: "Next.js", icon: SiNextdotjs },
+    { name: "TypeScript", icon: SiTypescript },
+    { name: "React Native", icon: TbBrandReactNative },
+    { name: "Vue.js", icon: FaVuejs },
+    { name: "Redux Toolkit", icon: SiRedux },
+    { name: "TanStack Query", icon: SiReactquery },
+    { name: "Tailwind CSS", icon: RiTailwindCssFill },
+    { name: "shadcn/ui", icon: SiShadcnui },
+    { name: "Framer Motion", icon: SiFramer },
+  ],
+  backend: [
+    { name: "Node.js", icon: FaNodeJs },
+    { name: "NestJS", icon: SiNestjs },
+    { name: "Express.js", icon: SiExpress },
+    { name: "FastAPI", icon: SiFastapi },
+    { name: "Python", icon: FaPython },
+    { name: "Flask", icon: SiFlask },
+    { name: "BullMQ", icon: TbStack2 },
+    { name: "Stripe", icon: FaStripe },
+    { name: "Shopify Webhooks", icon: SiShopify },
+    { name: "Browser Extensions", icon: TbPuzzle },
+  ],
+  cloud: [
+    { name: "PostgreSQL", icon: SiPostgresql },
+    { name: "MongoDB", icon: SiMongodb },
+    { name: "MySQL", icon: SiMysql },
+    { name: "Prisma", icon: SiPrisma },
+    { name: "Docker", icon: FaDocker },
+    { name: "AWS", icon: FaAws },
+    { name: "Google Cloud", icon: SiGooglecloud },
+    { name: "Firebase", icon: RiFirebaseFill },
+    { name: "Supabase", icon: RiSupabaseFill },
+    { name: "Vercel", icon: SiVercel },
+    { name: "GitHub Actions", icon: SiGithubactions },
+  ],
+};
 
 export const SkillsSection = () => {
-  const shouldReduceMotion = useReducedMotion();
+  const { t } = useI18n();
+
+  const tabs = (Object.keys(groups) as (keyof typeof groups)[]).map((key) => ({
+    key,
+    label: t.skills.tabs[key],
+    items: groups[key].map(
+      (s, i): MarqueeItem => ({
+        key: s.name,
+        icon: <s.icon />,
+        name: s.name,
+        badge: `#${String(i + 1).padStart(2, "0")}`,
+        meta: slug[key],
+        metaRight: "▿ prod",
+      })
+    ),
+  }));
+
   return (
     <section id="skills" className="py-20 lg:py-28">
       <div className="container">
-        <Reveal>
-          <div className="flex justify-center items-center">
-            <p className="uppercase font-bold tracking-widest bg-gradient-to-r from-emerald-300 to-sky-400 text-transparent bg-clip-text">
-              Technical Skills
-            </p>
-          </div>
-          <h2 className="font-serif text-3xl text-center mt-6 md:text-5xl">
-            What I Work With
-          </h2>
-          <p className="text-center text-white/60 mt-4 md:text-lg lg:text-xl max-w-md mx-auto">
-            JavaScript, TypeScript, and Python across the full stack — with AI
-            at the core.
-          </p>
-        </Reveal>
-        <div className="mt-10 md:mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {skillGroups.map((group, groupIndex) => (
-            <motion.div
-              key={group.title}
-              initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-              transition={{ duration: 0.6, delay: (groupIndex % 3) * 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}
-            >
-              <Card className="h-full p-6 md:p-8 transition-all duration-300 hover:-translate-y-1 hover:after:outline-emerald-300/40">
-                <div className="flex items-center gap-3">
-                  <span className="text-2xl" aria-hidden>{group.emoji}</span>
-                  <h3 className="font-serif text-2xl">{group.title}</h3>
-                </div>
-                <div className="flex flex-wrap gap-2 mt-5">
-                  {group.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="text-sm font-medium text-white/70 px-3 py-1 rounded-full bg-white/5 outline outline-1 outline-white/10 transition-colors duration-300 hover:text-emerald-200 hover:outline-emerald-300/40"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
-        <Reveal className="mt-6 md:mt-8 grid grid-cols-1 md:grid-cols-5 gap-6 md:gap-8">
-          <Card className="md:col-span-3 p-6 md:p-8 transition-all duration-300 hover:-translate-y-1 hover:after:outline-emerald-300/40">
+        <SectionHeading eyebrow={t.skills.eyebrow} title={t.skills.title} subtitle={t.skills.subtitle} />
+      </div>
+
+      <Reveal className="mt-10 md:mt-16">
+        <CritterMarquee tabs={tabs} />
+      </Reveal>
+
+      <div className="container">
+        <Reveal className="mt-16 md:mt-20 grid grid-cols-1 md:grid-cols-5 gap-6 md:gap-8">
+          <Card className="md:col-span-3 p-6 md:p-8 transition-all duration-300 hover:-translate-y-1">
             <div className="inline-flex items-center gap-2">
               <Starticon className="size-8 text-emerald-300" />
-              <h3 className="font-serif text-2xl">Education</h3>
+              <h3 className="font-serif text-2xl">{t.skills.education.title}</h3>
             </div>
-            <p className="mt-4 font-semibold">Bachelor of Information Technology (BS IT)</p>
-            <p className="text-white/60 text-sm md:text-base mt-1">
-              Islamia University of Bahawalpur, Punjab, Pakistan
-            </p>
+            <p className="mt-4 font-semibold">{t.skills.education.degree}</p>
+            <p className="text-white/60 text-sm md:text-base mt-1">{t.skills.education.school}</p>
             <div className="flex flex-wrap gap-3 mt-4 text-sm font-semibold">
-              <span className="bg-gradient-to-r from-emerald-300 to-sky-400 text-transparent bg-clip-text uppercase tracking-widest">
-                Nov 2020 — Jun 2024
-              </span>
+              <span className="eyebrow font-mono">{t.skills.education.period}</span>
               <span className="text-white/40">&bull;</span>
-              <span className="text-white/70">GPA 3.12</span>
+              <span className="text-white/70 font-mono">GPA 3.12</span>
             </div>
           </Card>
-          <Card className="md:col-span-2 p-6 md:p-8 transition-all duration-300 hover:-translate-y-1 hover:after:outline-emerald-300/40">
+          <Card className="md:col-span-2 p-6 md:p-8 transition-all duration-300 hover:-translate-y-1">
             <div className="inline-flex items-center gap-2">
               <Starticon className="size-8 text-emerald-300" />
-              <h3 className="font-serif text-2xl">Languages</h3>
+              <h3 className="font-serif text-2xl">{t.skills.languages.title}</h3>
             </div>
             <ul className="mt-4 flex flex-col gap-3">
-              <li className="flex items-center justify-between gap-4">
-                <span className="font-semibold">Urdu</span>
-                <span className="text-sm text-white/60">Native</span>
-              </li>
-              <li className="flex items-center justify-between gap-4">
-                <span className="font-semibold">English</span>
-                <span className="text-sm text-white/60">Professional</span>
-              </li>
+              {t.skills.languages.items.map((l) => (
+                <li key={l.name} className="flex items-center justify-between gap-4">
+                  <span className="font-semibold">{l.name}</span>
+                  <span className="text-sm text-white/60">{l.level}</span>
+                </li>
+              ))}
             </ul>
           </Card>
         </Reveal>
